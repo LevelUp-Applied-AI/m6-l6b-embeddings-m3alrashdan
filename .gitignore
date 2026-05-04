@@ -30,3 +30,11 @@ build/
 # Model cache
 .cache/
 .cache/huggingface/
+
+
+
+.pytest_cache/
+venv/
+.venv/
+my_env/
+env/
