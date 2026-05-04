@@ -1,0 +1,32 @@
+## Task 5: Analysis
+
+### Comparison Summary Table
+
+| Query Category | TF-IDF Top Matches | GloVe Top Matches | DistilBERT Top Matches |
+| :--- | :--- | :--- | :--- |
+| **Politics** (Minster dies) | Sport, Politics, Politics | Politics, Politics, Politics | Politics, Politics, Politics |
+| **Sport** (Hoddle manager) | Sport, Sport, Politics | Sport, Sport, Sport | Sport, Sport, Sport |
+| **Tech** (Mobiles) | Tech, Tech, Tech | Tech, Tech, Tech | Tech, Tech, Tech |
+| **Business** (Card fraud) | Business, Politics, Business | Tech, Business, Tech | Business, Business, Business |
+| **Entertainment** (TV Ad) | Politics, Politics, Politics | Tech, Tech, Tech | Entertainment, Tech, Entertainment |
+
+### 1. Cross-Method Agreement on Categories and Articles
+**Query:** "mobiles not media players yet..." (Tech)
+- For this query, all three methods consistently return top-3 results from the same category (**Tech**). 
+- **Article Agreement:** While they agree on the category, they diverge on the specific articles. **TF-IDF** favors articles with exact keyword overlap (e.g., "cheaper chip for mobiles"). **GloVe** finds items related to "gadget fairs," showing general domain similarity. **DistilBERT** finds a mix of hardware (chips) and media delivery (TV on phones), showing a deeper semantic link to the query's topic of mobile media evolution.
+
+### 2. Disagreements between TF-IDF and DistilBERT
+**Query:** "uk tv channel rapped for csi ad tv channel five has been criticised..." (Entertainment)
+- **Disagreement:** **TF-IDF** failed significantly here, pulling top results entirely from the **Politics** category (e.g., "blunkett sorry over murder plan"). This is because words like "criticised", "murder", and "plan" (common in both CSI show plots and political scandals) carry high weight but different contexts.
+- **DistilBERT**, however, correctly identified the semantic context of broadcasting and media, retrieving articles like "muslim group attacks tv drama 24" and "big brother leak," effectively staying within the Entertainment/Media sphere.
+- **What this tells us:** TF-IDF is highly susceptible to keyword overlap without context. DistilBERT captures the underlying semantic meaning, allowing it to match texts conceptually even when specific keywords (like "criticised") appear in wildly different domains.
+
+### 3. OOV Rate and its Effect on GloVe
+**Observations:**
+- **OOV Rate:** Approximately **7.77%** of total word occurrences and **43.6%** of unique words in our corpus are out-of-vocabulary (OOV) against the 50,000-word GloVe vocabulary.
+- **Kinds of words missing:**
+  1. **Punctuation Artifacts:** Words stuck to punctuation (e.g., `arrangements.`, `(australia`) because the simple whitespace split doesn't strip them.
+  2. **Proper Nouns & Entities:** Specific names (e.g., `michelmore`, `openzone`).
+  3. **Numbers & Financials:** Amounts (e.g., `$800m`, `33%`).
+  4. **Hyphenated Terms:** Compound words (e.g., `56-man`, `tv-quality`).
+- **Effect on GloVe Averages:** Because the simple GloVe approach skips OOV words, the average embedding loses highly discriminative information like specific entities and amounts. This blurs the boundaries between articles, making them look more generic. For example, in the "Card Fraud" query, GloVe pulled Tech articles because it missed specific financial entities, focusing instead on general "windows/net service" terms.
